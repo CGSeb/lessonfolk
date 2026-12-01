@@ -108,7 +108,7 @@ services:
   # this server's loopback address only, or on ADMIN_ADDRESS (see .env.example). No Valkey/Redis:
   # Postgres holds its queue and cache (fine at this size).
   glitchtip:
-    image: glitchtip/glitchtip:6.2.6@sha256:a3d8eb1b36c1e1603d55ab32711ea3dd8115874742a781a57391a62a16e0dff6
+    image: glitchtip/glitchtip:7.0.0@sha256:c245745b4179667da3aebd73fb8d4f1fd918f7d68ba07d1fd73ea688933b6e01
     environment: *glitchtip-env
     ports:
       - "${ADMIN_ADDRESS:-127.0.0.1}:${GLITCHTIP_PORT:-3002}:8000"
@@ -121,7 +121,7 @@ services:
 
   # Applies GlitchTip's database migrations and creates its cache table (it does neither by itself) at every deploy, then stops.
   glitchtip-migrate:
-    image: glitchtip/glitchtip:6.2.6@sha256:a3d8eb1b36c1e1603d55ab32711ea3dd8115874742a781a57391a62a16e0dff6
+    image: glitchtip/glitchtip:7.0.0@sha256:c245745b4179667da3aebd73fb8d4f1fd918f7d68ba07d1fd73ea688933b6e01
     command: sh -c "./manage.py migrate && ./manage.py createcachetable"
     environment: *glitchtip-env
     depends_on:
