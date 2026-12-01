@@ -1,0 +1,15 @@
+id: ai-beyond-text
+title: "AI Beyond Text: Images, Voice and Video"
+level: beginner
+theme: using-ai
+authors: [lessonfolk]
+description: Use AI with more than words — show it a photo or a scan, make and edit images by describing them, talk to it, transcribe and generate voices, see what video and music generation can really do, and share AI-made media honestly. No code needed.
+estimatedHours: 1.5
+prerequisites: [prompting-basics, ai-safety]
+lessons:
+  - ai-beyond-text/01-what-multimodal-means
+  - ai-beyond-text/02-showing-ai-an-image
+  - ai-beyond-text/03-making-and-editing-images
+  - ai-beyond-text/04-voice-and-transcription
+  - ai-beyond-text/05-video-and-music
+  - ai-beyond-text/06-rights-labels-and-honest-use
