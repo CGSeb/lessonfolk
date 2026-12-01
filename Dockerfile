@@ -35,8 +35,10 @@ RUN npm ci --omit=dev --no-audit --no-fund \
 # --- Runtime ---
 FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a
 # The server only needs `node`: drop npm, npx, corepack and yarn (their bundled packages carry
-# CVEs, and a package manager is of no use to the app).
-RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
+# CVEs, and a package manager is of no use to the app). Upgrade the Alpine packages so security
+# fixes released after the pinned base image (OpenSSL, for example) reach the image.
+RUN apk upgrade --no-cache \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
            /usr/local/bin/corepack /usr/local/bin/yarn /usr/local/bin/yarnpkg
 WORKDIR /app
 ENV NODE_ENV=production \
