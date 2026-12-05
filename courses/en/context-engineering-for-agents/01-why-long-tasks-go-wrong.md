@@ -14,7 +14,9 @@ prerequisites:
 ## Key ideas
 1. **The context only grows.** An agent is a loop: the model asks for a tool, your code runs
    it, the result is added to the messages, and the whole list is sent again (covered in AI
-   Agents and Tools). Nothing ever leaves on its own. After fifty steps the original task is
+   Agents and Tools). Nothing leaves unless something removes it: many assistants now compact
+   on their own near the limit (lesson 3), but until then every result stays. After fifty
+   steps the original task is
    a few lines at the top, and almost everything else is old tool results: files read, search
    results, command output, failed attempts.
 2. **Fitting in the window is not the same as being used well.** The context window is the

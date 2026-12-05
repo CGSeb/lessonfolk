@@ -14,7 +14,8 @@ prerequisites:
 ## Key ideas
 1. **Cinq choses se partagent la fenêtre.** Les instructions (prompt système et règles du projet), les
    définitions d’outils (nom, description et arguments de chaque outil, envoyés à chaque étape même
-   inutilisés), les messages (ce que l’utilisateur a dit, ce que le modèle a répondu et planifié), les
+   inutilisés, sauf si les outils sont chargés à la demande : avec la recherche d’outils, seuls leurs noms
+   restent dans le contexte jusqu’à ce que l’un d’eux serve), les messages (ce que l’utilisateur a dit, ce que le modèle a répondu et planifié), les
    résultats d’outils, et la place laissée à la prochaine réponse. Un budget commence par connaître ces
    cinq lignes.
 2. **Mesurez avant de couper.** Comptez les tokens de chaque part à quelques moments d’une vraie tâche : les
@@ -35,7 +36,7 @@ prerequisites:
    jamais (le même risque que la récupération, vue dans Agents IA et outils). Les références ont besoin de
    bons noms pour valoir la peine d’être ouvertes.
 5. **Les coûts fixes se paient à chaque étape.** Tout ce qui se trouve en haut du contexte est renvoyé et
-   relu à chaque tour : un long prompt système, des dizaines d’outils aux longues descriptions, des
+   relu à chaque tour : un long prompt système, des dizaines d’outils aux longues descriptions chargés d’avance, des
    documents chargés « au cas où ». Ne gardez là que ce dont chaque étape a besoin. Déplacez les consignes
    pour les situations rares vers quelque chose que l’agent peut charger à la demande, et retirez les outils
    dont la tâche n’a pas besoin : de nombreux outils similaires font aussi mal choisir le modèle.
@@ -77,7 +78,7 @@ prerequisites:
 3. Qu’y gagnez-vous et que risquez-vous en donnant à l’agent une liste de chemins de fichiers et un outil de lecture, plutôt que de charger les fichiers d’avance ?
    Good answer: on gagne un contexte bien plus petit et un contenu chargé seulement quand il est pertinent ; on risque des étapes en plus et que l’agent n’ouvre jamais un fichier qui comptait, surtout si les noms sont peu clairs.
 4. Pourquoi un outil inutilisé à longue description coûte-t-il plus qu’il n’y paraît ?
-   Good answer: les définitions d’outils sont un coût fixe envoyé et lu à chaque étape, donc le coût est multiplié par le nombre d’étapes, et des outils similaires en plus rendent le choix d’outil moins fiable.
+   Good answer: les définitions d’outils chargées d’avance sont un coût fixe envoyé et lu à chaque étape, donc le coût est multiplié par le nombre d’étapes, et des outils similaires en plus rendent le choix d’outil moins fiable ; avec la recherche d’outils, seul son nom coûte, mais une description longue et vague le rend toujours plus difficile à trouver et à choisir.
 
 ## Completion criteria
 L’apprenant répond correctement aux vérifications et, pour un contexte trop plein, part de la plus grosse

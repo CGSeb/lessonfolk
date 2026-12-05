@@ -14,7 +14,8 @@ prerequisites:
 ## Key ideas
 1. **Five things share the window.** The instructions (system prompt and project rules), the
    tool definitions (name, description and arguments of every tool, sent at every step even
-   when unused), the messages (what the user said, what the model answered and planned), the
+   when unused, unless the tools are loaded on demand: with tool search, only their names stay
+   in the context until one is needed), the messages (what the user said, what the model answered and planned), the
    tool results, and the room left for the next reply. A budget starts with knowing these
    five lines.
 2. **Measure before you cut.** Count the tokens of each share at a few points of a real task:
@@ -34,8 +35,8 @@ prerequisites:
    (the same risk as retrieval, covered in AI Agents and Tools). References need good names
    to be worth opening.
 5. **Fixed costs are paid at every step.** Whatever sits at the top of the context is resent
-   and re-read on every turn: a long system prompt, dozens of tools with long descriptions,
-   documents loaded "just in case". Keep there only what every step needs. Move guidance for
+   and re-read on every turn: a long system prompt, dozens of tools with long descriptions
+   loaded up front, documents loaded "just in case". Keep there only what every step needs. Move guidance for
    rare situations into something the agent can load on demand, and remove tools the task
    does not need: many similar tools also make the model choose worse.
 
@@ -75,7 +76,7 @@ prerequisites:
 3. What do you gain and what do you risk by giving the agent a list of file paths and a read tool, compared with loading the files up front?
    Good answer: gain a much smaller context and content loaded only when relevant; risk extra steps and the agent never opening a file that mattered, especially if the names are unclear.
 4. Why does one unused tool with a long description cost more than it seems?
-   Good answer: tool definitions are a fixed cost sent and read at every step, so the cost is multiplied by the number of steps, and extra similar tools make tool choice less reliable.
+   Good answer: tool definitions loaded up front are a fixed cost sent and read at every step, so the cost is multiplied by the number of steps, and extra similar tools make tool choice less reliable; with tool search only its name costs, but a long, vague description still makes it harder to find and to choose.
 
 ## Completion criteria
 The learner answers the checks correctly, and for a context that is too full starts from the
