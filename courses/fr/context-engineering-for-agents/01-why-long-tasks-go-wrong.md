@@ -14,7 +14,8 @@ prerequisites:
 ## Key ideas
 1. **Le contexte ne fait que grossir.** Un agent est une boucle : le modèle demande un outil, votre code
    l’exécute, le résultat est ajouté aux messages, et toute la liste est renvoyée (vu dans Agents IA et
-   outils). Rien ne part jamais de lui-même. Au bout de cinquante étapes, la tâche d’origine tient en
+   outils). Rien ne part tant que rien ne l’enlève : beaucoup d’assistants compactent désormais
+   d’eux-mêmes près de la limite (leçon 3), mais jusque-là chaque résultat reste. Au bout de cinquante étapes, la tâche d’origine tient en
    quelques lignes en haut, et presque tout le reste est d’anciens résultats d’outils : fichiers lus,
    résultats de recherche, sorties de commandes, tentatives ratées.
 2. **Tenir dans la fenêtre ne veut pas dire être bien utilisé.** La fenêtre de contexte est la limite
