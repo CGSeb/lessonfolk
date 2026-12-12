@@ -15,16 +15,16 @@
     "plugin:openai": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/build-openai-plugin.ts"
   },
   "dependencies": {
-    "@better-auth/mcp": "1.7.29",
-    "@better-auth/oauth-provider": "1.7.29",
+    "@better-auth/mcp": "1.7.30",
+    "@better-auth/oauth-provider": "1.7.30",
     "@lessonfolk/core": "*",
     "@lessonfolk/db": "*",
-    "@modelcontextprotocol/server": "2.4.0",
-    "better-auth": "^1.7.29",
+    "@modelcontextprotocol/server": "2.5.0",
+    "better-auth": "^1.7.30",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/client": "2.5.0",
     "@types/node": "^22.20.7",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
