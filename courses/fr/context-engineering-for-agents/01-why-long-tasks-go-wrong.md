@@ -58,8 +58,9 @@ prerequisites:
 - Idée reçue : « une fenêtre de contexte plus grande règle ça ». Une fenêtre plus grande déplace la limite
   stricte, pas le problème d’attention : une plus grande pile reste une pile. Elle fait aussi coûter plus
   cher chaque étape.
-- Idée reçue : « le modèle oublie d’abord les choses les plus anciennes, comme une personne ». Rien n’est
-  oublié : chaque ligne est toujours là et se dispute toujours l’attention. Les positions qui reçoivent
+- Idée reçue : « le modèle oublie d’abord les choses les plus anciennes, comme une personne ». Rien ne
+  disparaît de lui-même : tant que l’assistant ne compacte pas (leçon 3), chaque ligne est toujours là
+  et se dispute toujours l’attention. Les positions qui reçoivent
   moins d’attention varient selon les modèles, n’enseignez donc pas de règle du genre « le milieu est perdu ».
 - Idée reçue : « répétez l’instruction en majuscules ». Cela peut aider quelques étapes, puis la répétition
   est enfouie elle aussi. Cela traite le symptôme de l’idée 3, pas la cause.

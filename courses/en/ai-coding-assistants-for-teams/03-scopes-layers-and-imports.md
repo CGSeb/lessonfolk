@@ -47,7 +47,7 @@ prerequisites:
   | OpenAI Codex | nested `AGENTS.md`, combined from the root down to the working folder (the closest one wins) | native |
   | GitHub Copilot | `.github/instructions/*.instructions.md` with `applyTo` patterns | reads `AGENTS.md` |
   | Cursor | `.cursor/rules/` files with glob patterns or "always apply" | reads `AGENTS.md` |
-  | Gemini CLI (work accounts and API keys only) | `GEMINI.md` in sub-folders | `contextFileName` setting can point to `AGENTS.md` |
+  | Gemini CLI (work accounts and API keys only) | `GEMINI.md` in sub-folders | `context.fileName` setting can point to `AGENTS.md` |
   | Antigravity CLI (personal Google accounts) | files from the start folder up to the repository root (not sub-folders); rule files in `.agents/rules/` with triggers | reads `AGENTS.md` |
 
 - Misconception: "a symbolic link solves everything". It works, but symlinks behave badly on

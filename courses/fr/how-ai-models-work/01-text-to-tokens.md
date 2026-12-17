@@ -16,7 +16,8 @@ prerequisites:
    Un token est un morceau de texte pris dans une liste fixe, définie à la construction du
    modèle. Les mots courants sont souvent un seul token (« maison »), les mots plus rares
    sont découpés en plusieurs (« incroyablement » pourrait donner « in », « croy », « ablement »),
-   et les espaces, la ponctuation et les émojis comptent aussi.
+   et les espaces, la ponctuation et les émojis comptent aussi. (Certains modèles de
+   recherche travaillent directement sur des octets, mais les modèles utilisés aujourd’hui emploient des tokens.)
 2. **Pour le modèle, chaque token n’est qu’un nombre.** Avant que le modèle ne fasse quoi que
    ce soit, un programme simple (le *tokenizer*) transforme votre texte en une liste de
    numéros de tokens. Le modèle prédit le numéro suivant, et le tokenizer retransforme la

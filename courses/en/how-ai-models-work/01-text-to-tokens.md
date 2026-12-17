@@ -15,7 +15,8 @@ prerequisites:
 1. **A model never sees your text as letters or words. It sees tokens.** A token is a
    piece of text from a fixed list the model was built with. Common words are often one
    token ("house"), rarer words are cut into several ("unbelievably" might become
-   "un", "believ", "ably"), and spaces, punctuation and emoji count too.
+   "un", "believ", "ably"), and spaces, punctuation and emoji count too. (Some research
+   models work directly on bytes, but the models you use today use tokens.)
 2. **Each token is just a number to the model.** Before the model does anything, a simple
    program (the *tokenizer*) turns your text into a list of token numbers. The model
    predicts the next number, and the tokenizer turns the answer back into text. The

@@ -12,9 +12,11 @@ prerequisites:
 ---
 
 ## Key ideas
-1. **L’API ne se souvient pas de vous.** Chaque appel est indépendant : le modèle ne voit que les messages
-   de cette requête. Une application de chat donne l’impression de se souvenir parce qu’elle renvoie la
-   conversation à chaque fois.
+1. **Le modèle ne se souvient pas de vous.** Par défaut, chaque appel est indépendant : le modèle ne voit
+   que les messages de cette requête. Une application de chat donne l’impression de se souvenir parce
+   qu’elle renvoie la conversation à chaque fois. Certaines API peuvent garder l’historique côté serveur
+   (l’API Conversations d’OpenAI, ou `previous_response_id`) : vous n’envoyez alors qu’un identifiant ; le
+   modèle relit quand même tout l’historique, et vous le payez quand même.
 2. **Votre code garde l’historique.** Stockez la liste des messages : le prompt système, puis chaque
    message utilisateur et chaque réponse de l’assistant dans l’ordre. Ajoutez le nouveau message
    utilisateur, envoyez toute la liste, puis ajoutez la réponse.
