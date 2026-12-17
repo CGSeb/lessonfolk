@@ -14,8 +14,8 @@ prerequisites:
 ## Key ideas
 1. **Five things share the window.** The instructions (system prompt and project rules), the
    tool definitions (name, description and arguments of every tool, sent at every step even
-   when unused, unless the tools are loaded on demand: with tool search, only their names stay
-   in the context until one is needed), the messages (what the user said, what the model answered and planned), the
+   when unused, unless the tools are loaded on demand: with tool search, the context holds only the search tool until
+   one is needed; the definitions are still sent with each request, but not shown to the model), the messages (what the user said, what the model answered and planned), the
    tool results, and the room left for the next reply. A budget starts with knowing these
    five lines.
 2. **Measure before you cut.** Count the tokens of each share at a few points of a real task:

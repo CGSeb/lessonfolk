@@ -12,9 +12,11 @@ prerequisites:
 ---
 
 ## Key ideas
-1. **The API does not remember you.** Each call is independent: the model only sees the
-   messages in that request. A chat app feels like it remembers because the app resends the
-   conversation every time.
+1. **The model does not remember you.** By default each call is independent: the model only
+   sees the messages in that request. A chat app feels like it remembers because the app
+   resends the conversation every time. Some APIs can keep the history for you on the server
+   (OpenAI's Conversations API, or `previous_response_id`), so you send only an ID; the model
+   still reads the whole history each time, and you are still billed for it.
 2. **Your code keeps the history.** Store the list of messages: the system prompt, then each
    user message and each assistant reply in order. Append the new user message, send the whole
    list, then append the reply.

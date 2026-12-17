@@ -56,7 +56,7 @@ prerequisites:
 
   | Concept | Claude Code | OpenAI Codex | GitHub Copilot | Cursor | Gemini CLI (comptes professionnels et clés d’API uniquement) |
   |---|---|---|---|---|---|
-  | Prompts enregistrés | commandes slash (intégrées aux skills) | remplacés par les skills (les prompts personnalisés ont été supprimés en 2026) | `.github/prompts/*.prompt.md`, en cours de remplacement par les skills (VS Code ne les exécute plus que dans son harness Local, déprécié et retiré en février 2027) | `.cursor/commands/`, désormais converties en skills par `/migrate-to-skills` | `.gemini/commands/*.toml` |
+  | Prompts enregistrés | commandes slash (intégrées aux skills) | skills recommandés (les prompts personnalisés sont dépréciés mais toujours lus dans `~/.codex/prompts/`) | `.github/prompts/*.prompt.md` (prompt files, pris en charge dans VS Code et Visual Studio ; les skills sont la voie plus récente) | `.cursor/commands/` ; la commande facultative `/migrate-to-skills` (2.4+) les convertit en skills, comme les règles dynamiques | `.gemini/commands/*.toml` |
   | Skills (`SKILL.md`) | `.claude/skills/` | pris en charge | pris en charge | pris en charge (`.cursor/skills/`) | voir la doc |
   | Sous-agents | `.claude/agents/` | voir la doc | agents personnalisés (`.github/agents/`) | voir la doc | voir la doc |
   | Lots | plugins et marketplaces | voir la doc | voir la doc | voir la doc | extensions |

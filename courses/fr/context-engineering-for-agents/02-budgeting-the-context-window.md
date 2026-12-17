@@ -14,8 +14,8 @@ prerequisites:
 ## Key ideas
 1. **Cinq choses se partagent la fenêtre.** Les instructions (prompt système et règles du projet), les
    définitions d’outils (nom, description et arguments de chaque outil, envoyés à chaque étape même
-   inutilisés, sauf si les outils sont chargés à la demande : avec la recherche d’outils, seuls leurs noms
-   restent dans le contexte jusqu’à ce que l’un d’eux serve), les messages (ce que l’utilisateur a dit, ce que le modèle a répondu et planifié), les
+   inutilisés, sauf si les outils sont chargés à la demande : avec la recherche d’outils, le contexte ne contient que l’outil de recherche
+   jusqu’à ce qu’un outil serve ; les définitions sont quand même envoyées à chaque requête, mais pas montrées au modèle), les messages (ce que l’utilisateur a dit, ce que le modèle a répondu et planifié), les
    résultats d’outils, et la place laissée à la prochaine réponse. Un budget commence par connaître ces
    cinq lignes.
 2. **Mesurez avant de couper.** Comptez les tokens de chaque part à quelques moments d’une vraie tâche : les

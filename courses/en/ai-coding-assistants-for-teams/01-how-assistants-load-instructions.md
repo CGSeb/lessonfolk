@@ -24,7 +24,7 @@ prerequisites:
 3. **Most tools also have their own file.** Many assistants read a file of their own as well
    as, or instead of, AGENTS.md: for example `CLAUDE.md` for Claude Code,
    `.github/copilot-instructions.md` for GitHub Copilot, rule files in `.cursor/rules/` for
-   Cursor, `GEMINI.md` for Gemini CLI. They all do the same job: text that is always loaded
+   Cursor (renamed Grok Build in November 2026), `GEMINI.md` for Gemini CLI. They all do the same job: text that is always loaded
    into context for this project.
 4. **Always loaded means always paying.** Everything in the file takes room in the context
    window on every request, and competes with the task for the model's attention. A long,
@@ -59,7 +59,7 @@ prerequisites:
   | Claude Code | `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md` (a `CLAUDE.md` can import it) | `~/.claude/CLAUDE.md` |
   | OpenAI Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
   | GitHub Copilot | `AGENTS.md`, `.github/copilot-instructions.md` | personal instructions in settings |
-  | Cursor | `AGENTS.md`, `.cursor/rules/` | user rules in settings |
+  | Cursor (now the Grok Build desktop app) | `AGENTS.md`, `.cursor/rules/` | user rules in settings |
   | Gemini CLI (work accounts and API keys only) | `GEMINI.md` (can be set to read `AGENTS.md`) | `~/.gemini/GEMINI.md` |
   | Antigravity CLI (Gemini CLI's successor for personal Google accounts) | `AGENTS.md` and `GEMINI.md` | `~/.gemini/GEMINI.md` |
 

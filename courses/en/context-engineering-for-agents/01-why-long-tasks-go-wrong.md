@@ -58,7 +58,8 @@ prerequisites:
 - Misconception: "a bigger context window solves this". A bigger window moves the hard limit,
   not the attention problem: a larger pile is still a pile. It also makes each step cost more.
 - Misconception: "the model forgets the oldest things first, like a person". Nothing is
-  forgotten: every line is still there and still competes for attention. Which positions get
+  dropped by itself: until the assistant compacts (lesson 3), every line is still there and
+  still competes for attention. Which positions get
   less attention varies between models, so do not teach a rule such as "the middle is lost".
 - Misconception: "repeat the instruction in capitals". It may help for a few steps, then the
   repetition is buried too. It treats the symptom of idea 3, not the cause.
