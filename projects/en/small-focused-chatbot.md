@@ -47,11 +47,12 @@ information.
    what their request contains (the messages with their roles, the model name and any
    setting), and shows that the address, model name and any key are read from settings or
    environment variables, not written in the code.
-3. **Keep the conversation going.** Turn the single call into a loop that keeps the history,
-   and keep that history from growing without limit.
+3. **Keep the conversation going.** Turn the single call into a loop that remembers the
+   conversation, and keep what is sent to the model from growing without limit.
    Done when: the learner shows an exchange where the bot uses something said earlier in the
-   conversation, and explains how their code stores the history and what it drops or
-   summarises once the history is too long.
+   conversation, and explains where the history lives (in their code, or on the provider's side
+   through a conversation ID) and what keeps it from growing without limit: what their code
+   drops or summarises, or the limit the provider applies.
 4. **Survive failures.** Make the bot handle a slow or failed call without crashing.
    Done when: the learner shows what the user sees when the model cannot be reached, and
    explains their timeout, which errors they retry (with a growing wait and a maximum number
@@ -101,6 +102,9 @@ information.
 - **Milestone 3: the bot forgets.** The usual cause is sending only the latest message, or not
   adding the reply to the history. Ask them to print what is sent on the second turn. For
   trimming, keeping the system prompt plus the last messages is enough; a summary is a bonus.
+  If the learner lets the provider keep the history (a conversation ID), they must still show
+  what is sent on the second turn (an ID instead of the messages) and explain who keeps the
+  history and what limits it.
 - **Milestone 4: retrying everything.** A bad key or an invalid request will not fix itself:
   retrying it only wastes time. Suggest testing by stopping the local runner or cutting the
   network, rather than imagining it.
@@ -127,7 +131,8 @@ information.
 1. The purpose is narrow, and the system prompt sets the role, the tone, the format and what
    to do off topic.
 2. The settings and any key are kept out of the code.
-3. The bot keeps the conversation history and keeps it from growing without limit.
+3. The bot remembers the conversation, wherever the history lives, and keeps it from growing
+   without limit.
 4. A failed or slow call gives the user a clear message, with retries only for errors that
    can pass.
 5. The five test questions were run again after the changes, and one feature is finished.

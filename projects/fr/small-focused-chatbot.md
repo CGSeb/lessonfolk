@@ -48,11 +48,12 @@ tests, jamais d’informations personnelles ou confidentielles.
    programme, explique ce que contient sa requête (les messages avec leurs rôles, le nom du
    modèle et les éventuels réglages), et montre que l’adresse, le nom du modèle et l’éventuelle
    clé sont lus dans des réglages ou des variables d’environnement, pas écrits dans le code.
-3. **Faire durer la conversation.** Transformez l’appel unique en une boucle qui garde
-   l’historique, et empêchez cet historique de grossir sans limite.
+3. **Faire durer la conversation.** Transformez l’appel unique en une boucle qui retient
+   la conversation, et empêchez ce qui est envoyé au modèle de grossir sans limite.
    Done when: l’apprenant montre un échange où le bot réutilise quelque chose dit plus tôt dans
-   la conversation, et explique comment son code garde l’historique et ce qu’il retire ou résume
-   quand l’historique devient trop long.
+   la conversation, et explique où vit l’historique (dans son code, ou chez le fournisseur via
+   un identifiant de conversation) et ce qui l’empêche de grossir sans limite : ce que son code
+   retire ou résume, ou la limite qu’applique le fournisseur.
 4. **Survivre aux pannes.** Faites en sorte que le bot gère un appel lent ou en échec sans
    planter.
    Done when: l’apprenant montre ce que voit l’utilisateur quand le modèle est injoignable, et
@@ -108,7 +109,9 @@ tests, jamais d’informations personnelles ou confidentielles.
 - **Étape 3 : le bot oublie.** La cause habituelle : n’envoyer que le dernier message, ou ne pas
   ajouter la réponse à l’historique. Demandez-lui d’afficher ce qui est envoyé au deuxième tour.
   Pour réduire l’historique, garder le prompt système et les derniers messages suffit ; un
-  résumé est un bonus.
+  résumé est un bonus. Si l’apprenant laisse le fournisseur garder l’historique (un identifiant
+  de conversation), il doit quand même montrer ce qui est envoyé au deuxième tour (un
+  identifiant au lieu des messages) et expliquer qui garde l’historique et ce qui le limite.
 - **Étape 4 : tout retenter.** Une mauvaise clé ou une requête invalide ne se réparera pas
   toute seule : la retenter ne fait que perdre du temps. Proposez de tester en arrêtant l’outil
   local ou en coupant le réseau, plutôt qu’en l’imaginant.
@@ -139,7 +142,8 @@ tests, jamais d’informations personnelles ou confidentielles.
 1. L’usage est précis, et le prompt système pose le rôle, le ton, le format et ce qu’il faut
    faire hors sujet.
 2. Les réglages et l’éventuelle clé sont gardés hors du code.
-3. Le bot garde l’historique de la conversation et l’empêche de grossir sans limite.
+3. Le bot retient la conversation, où que vive l’historique, et l’empêche de grossir sans
+   limite.
 4. Un appel en échec ou lent donne un message clair à l’utilisateur, avec de nouvelles
    tentatives seulement pour les erreurs passagères.
 5. Les cinq questions de test ont été relancées après les changements, et une fonction est
