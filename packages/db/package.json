@@ -23,7 +23,7 @@
   "devDependencies": {
     "@types/node": "^22.20.8",
     "drizzle-kit": "^0.31.11",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
